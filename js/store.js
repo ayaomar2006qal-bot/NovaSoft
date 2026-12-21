@@ -103,6 +103,11 @@ function openProductModal(product) {
 
   productModal.showModal();
 }
+productModal.addEventListener("click", (event) => {
+  if (event.target === productModal) {
+    closeProductModal();
+  }
+});
 // 2. Display products
 
 function renderProducts() {
