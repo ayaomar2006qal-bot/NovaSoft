@@ -55,10 +55,11 @@ renderControls();
   }
 }
 
-function addToCart(product) {
-  function updateCartCount() {
+function updateCartCount() {
   console.log("[cart] Items in cart:", cart.length);
 }
+
+function addToCart(product) {
   const existingProduct = cart.find(
     item => item.id === product.id
   );
@@ -174,11 +175,11 @@ function renderProducts() {
     start + productsPerPage
   );
 
-  if (visibleProducts.length === 0) {
-    productsGrid.textContent = "No products found.";
+ if (visibleProducts.length === 0) {
+  productsGrid.textContent = "No products found.";
   pagination.replaceChildren();
-    return;
-  }
+  return;
+}
 
   visibleProducts.forEach(product => {
 
