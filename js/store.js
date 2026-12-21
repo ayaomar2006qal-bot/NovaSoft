@@ -1,0 +1,245 @@
+// ======================================
+// NovaSoft - E-Store
+// ======================================
+
+const API_URL = "https://fakestoreapi.com";
+
+const productsGrid = document.getElementById("products-grid");
+const storeControls = document.getElementById("store-controls");
+const pagination = document.getElementById("pagination");
+
+let allProducts = [];
+let allCategories = [];
+
+let currentPage = 1;
+const productsPerPage = 8;
+
+let currentCategory = "all";
+let currentSearch = "";
+let currentSort = "default";
+let currentView = "grid";
+
+let cart = JSON.parse(localStorage.getItem("novasoft-cart")) || [];
+
+console.log("[store] JavaScript loaded");
+
+// 1. Load products and categories from Fake Store API
+
+async function loadStore() {
+  productsGrid.innerHTML = "";
+  productsGrid.textContent = "Loading products...";
+
+  try {
+    const [productsResponse, categoriesResponse] = await Promise.all([
+      fetch(`${API_URL}/products`),
+      fetch(`${API_URL}/products/categories`)
+    ]);
+
+    if (!productsResponse.ok || !categoriesResponse.ok) {
+      throw new Error("Could not load store data");
+    }
+
+    allProducts = await productsResponse.json();
+    allCategories = await categoriesResponse.json();
+renderControls();
+    
+    console.log("[store] Products loaded:", allProducts.length);
+    console.log("[store] Categories loaded:", allCategories.length);
+
+    renderProducts();
+
+  } catch (error) {
+    console.error("[store] Loading error:", error);
+
+    productsGrid.textContent = "Could not load products. Please try again.";
+  }
+}
+
+// 2. Display products
+
+function renderProducts() {
+  productsGrid.innerHTML = "";
+
+  let filteredProducts = [...allProducts];
+
+  if (currentCategory !== "all") {
+    filteredProducts = filteredProducts.filter(
+      product => product.category === currentCategory
+    );
+  }
+
+  if (currentSearch) {
+    filteredProducts = filteredProducts.filter(
+      product => product.title.toLowerCase().includes(currentSearch)
+    );
+  }
+
+  if (currentSort === "low-high") {
+    filteredProducts.sort((a, b) => a.price - b.price);
+  }
+
+  if (currentSort === "high-low") {
+    filteredProducts.sort((a, b) => b.price - a.price);
+  }
+
+  const start = (currentPage - 1) * productsPerPage;
+  const visibleProducts = filteredProducts.slice(
+    start,
+    start + productsPerPage
+  );
+
+  if (visibleProducts.length === 0) {
+    productsGrid.textContent = "No products found.";
+  pagination.replaceChildren();
+    return;
+  }
+
+  visibleProducts.forEach(product => {
+
+    const card = document.createElement("article");
+    card.className = "product-card";
+
+    const image = document.createElement("img");
+    image.src = product.image;
+    image.alt = product.title;
+
+    const title = document.createElement("h3");
+    title.textContent = product.title;
+
+    const price = document.createElement("p");
+    price.textContent = `$${product.price}`;
+
+    const category = document.createElement("p");
+    category.textContent = product.category;
+
+    card.append(image, title, price, category);
+    productsGrid.appendChild(card);
+  });
+renderPagination(filteredProducts.length);
+}
+
+// 3. Search, category and sorting controls
+
+function renderControls() {
+  storeControls.replaceChildren();
+
+  const searchInput = document.createElement("input");
+  searchInput.type = "search";
+  searchInput.placeholder = "Search products...";
+  searchInput.setAttribute("aria-label", "Search products");
+
+  let searchTimer;
+
+  searchInput.addEventListener("input", () => {
+    clearTimeout(searchTimer);
+
+    searchTimer = setTimeout(() => {
+      currentSearch = searchInput.value.trim().toLowerCase();
+      currentPage = 1;
+
+      console.log(`[search] running for "${currentSearch}"`);
+
+      renderProducts();
+    }, 300);
+  });
+
+  const categorySelect = document.createElement("select");
+  categorySelect.setAttribute("aria-label", "Filter by category");
+
+  const allOption = document.createElement("option");
+  allOption.value = "all";
+  allOption.textContent = "All Categories";
+  categorySelect.appendChild(allOption);
+
+  allCategories.forEach(category => {
+    const option = document.createElement("option");
+    option.value = category;
+    option.textContent = category;
+    categorySelect.appendChild(option);
+  });
+
+  categorySelect.addEventListener("change", () => {
+    currentCategory = categorySelect.value;
+    currentPage = 1;
+
+    console.log("[filter] category:", currentCategory);
+
+    renderProducts();
+  });
+
+  const sortSelect = document.createElement("select");
+  sortSelect.setAttribute("aria-label", "Sort products");
+
+  const sortOptions = [
+    ["default", "Default"],
+    ["low-high", "Price: Low to High"],
+    ["high-low", "Price: High to Low"]
+  ];
+
+  sortOptions.forEach(([value, label]) => {
+    const option = document.createElement("option");
+    option.value = value;
+    option.textContent = label;
+    sortSelect.appendChild(option);
+  });
+
+  sortSelect.addEventListener("change", () => {
+    currentSort = sortSelect.value;
+    currentPage = 1;
+    renderProducts();
+  });
+
+  storeControls.append(searchInput, categorySelect, sortSelect);
+}
+
+// 4. Product pagination
+
+function renderPagination(totalProducts) {
+  pagination.replaceChildren();
+
+  const totalPages = Math.ceil(totalProducts / productsPerPage);
+
+  if (totalPages <= 1) return;
+
+  const previousButton = document.createElement("button");
+  previousButton.textContent = "Previous";
+  previousButton.disabled = currentPage === 1;
+
+  previousButton.addEventListener("click", () => {
+    currentPage--;
+    renderProducts();
+  });
+
+  pagination.appendChild(previousButton);
+
+  for (let page = 1; page <= totalPages; page++) {
+    const pageButton = document.createElement("button");
+    pageButton.textContent = page;
+    pageButton.setAttribute("aria-label", `Page ${page}`);
+    pageButton.setAttribute("aria-current",
+      page === currentPage ? "page" : "false"
+    );
+
+    pageButton.addEventListener("click", () => {
+      currentPage = page;
+      renderProducts();
+    });
+
+    pagination.appendChild(pageButton);
+  }
+
+  const nextButton = document.createElement("button");
+  nextButton.textContent = "Next";
+  nextButton.disabled = currentPage === totalPages;
+
+  nextButton.addEventListener("click", () => {
+    currentPage++;
+    renderProducts();
+  });
+
+  pagination.appendChild(nextButton);
+}
+
+// 5. Start the store
+renderControls();
+loadStore();
