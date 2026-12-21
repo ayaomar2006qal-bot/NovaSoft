@@ -55,6 +55,31 @@ renderControls();
   }
 }
 
+function addToCart(product) {
+  function updateCartCount() {
+  console.log("[cart] Items in cart:", cart.length);
+}
+  const existingProduct = cart.find(
+    item => item.id === product.id
+  );
+
+  if (existingProduct) {
+    existingProduct.quantity++;
+  } else {
+    cart.push({
+      id: product.id,
+      title: product.title,
+      price: product.price,
+      image: product.image,
+      quantity: 1
+    });
+  }
+
+  localStorage.setItem("novasoft-cart", JSON.stringify(cart));
+  updateCartCount();
+
+  console.log("[cart] Product added:", product.title);
+}
 // Product Details Modal
 const productModal = document.createElement("dialog");
 productModal.className = "product-modal";
@@ -88,18 +113,26 @@ function openProductModal(product) {
   const description = document.createElement("p");
   description.textContent = product.description;
 
-  const closeButton = document.createElement("button");
-  closeButton.textContent = "Close";
-  closeButton.addEventListener("click", closeProductModal);
+ const addButton = document.createElement("button");
+addButton.textContent = "Add to Cart";
 
-  modalContent.append(
-    image,
-    title,
-    price,
-    category,
-    description,
-    closeButton
-  );
+addButton.addEventListener("click", () => {
+  addToCart(product);
+  closeProductModal();
+});
+const closeButton = document.createElement("button");
+closeButton.textContent = "Close";
+closeButton.addEventListener("click", closeProductModal);
+
+ modalContent.append(
+  image,
+  title,
+  price,
+  category,
+  description,
+  addButton,
+  closeButton
+);
 
   productModal.showModal();
 }
