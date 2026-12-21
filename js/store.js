@@ -55,6 +55,20 @@ renderControls();
   }
 }
 
+// Product Details Modal
+const productModal = document.createElement("dialog");
+productModal.className = "product-modal";
+
+const modalContent = document.createElement("div");
+modalContent.className = "product-modal-content";
+
+productModal.appendChild(modalContent);
+document.body.appendChild(productModal);
+
+function closeProductModal() {
+  productModal.close();
+  modalContent.replaceChildren();
+}
 // 2. Display products
 
 function renderProducts() {
@@ -241,5 +255,4 @@ function renderPagination(totalProducts) {
 }
 
 // 5. Start the store
-renderControls();
 loadStore();
