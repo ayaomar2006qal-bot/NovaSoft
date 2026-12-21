@@ -1,0 +1,39 @@
+/* =================================
+   NovaSoft - Global Styles
+   ================================= */
+
+:root {
+  color-scheme: light;
+  --bg-primary: #f4f7ff;
+  --bg-secondary: #ffffff;
+  --text-primary: #101d3a;
+  --text-secondary: #62708b;
+  --accent: #2563eb;
+  --border-color: #dce6f5;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-primary: #07152f;
+  --bg-secondary: #102344;
+  --text-primary: #f4f7ff;
+  --text-secondary: #b5c6e2;
+  --accent: #60a5fa;
+  --border-color: #263e63;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  transition: background 0.3s, color 0.3s;
+}
