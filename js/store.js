@@ -21,6 +21,9 @@ let currentView = "grid";
 
 let cart = JSON.parse(localStorage.getItem("novasoft-cart")) || [];
 
+cart = cart.filter(item => item.title);
+localStorage.setItem("novasoft-cart", JSON.stringify(cart));
+
 console.log("[store] JavaScript loaded");
 
 // 1. Load products and categories from Fake Store API
@@ -56,7 +59,8 @@ renderControls();
 }
 
 function updateCartCount() {
-  console.log("[cart] Items in cart:", cart.length);
+  document.getElementById("cart-count").textContent =
+    cart.reduce((total, item) => total + item.quantity, 0);
 }
 
 function addToCart(product) {
@@ -67,13 +71,13 @@ function addToCart(product) {
   if (existingProduct) {
     existingProduct.quantity++;
   } else {
-    cart.push({
-      id: product.id,
-      title: product.title,
-      price: product.price,
-      image: product.image,
-      quantity: 1
-    });
+   cart.push({
+  id: product.id,
+  title: product.title,
+  price: product.price,
+  image: product.image,
+  quantity: 1
+});
   }
 
   localStorage.setItem("novasoft-cart", JSON.stringify(cart));
@@ -81,7 +85,69 @@ function addToCart(product) {
 
   console.log("[cart] Product added:", product.title);
 }
+function renderCart() {
+  cartContent.replaceChildren();
+
+  const title = document.createElement("h2");
+  title.textContent = "Your Shopping Cart";
+
+  cartContent.appendChild(title);
+  const closeCartButton = document.createElement("button");
+closeCartButton.textContent = "Close";
+
+closeCartButton.addEventListener("click", () => {
+  cartModal.close();
+});
+
+cartContent.appendChild(closeCartButton);
+
+  if (cart.length === 0) {
+    const emptyMessage = document.createElement("p");
+    emptyMessage.textContent = "Your cart is empty.";
+
+    cartContent.appendChild(emptyMessage);
+    return;
+  }
+
+  cart.forEach(item => {
+    const product = document.createElement("p");
+    product.textContent =
+      `${item.title} - $${item.price} × ${item.quantity}`;
+
+    cartContent.appendChild(product);
+  });
+
+  const total = cart.reduce(
+  (sum, item) => sum + item.price * item.quantity,
+  0
+);
+
+const totalElement = document.createElement("h3");
+totalElement.textContent = `Total: $${total.toFixed(2)}`;
+
+cartContent.appendChild(totalElement);
+}
 // Product Details Modal
+// Cart Modal
+const cartModal = document.createElement("dialog");
+cartModal.className = "cart-modal";
+
+const cartContent = document.createElement("div");
+cartContent.className = "cart-modal-content";
+
+cartModal.appendChild(cartContent);
+document.body.appendChild(cartModal);
+const cartButton = document.getElementById("cart-button");
+
+cartButton.addEventListener("click", () => {
+  renderCart();
+  cartModal.showModal();
+});
+cartModal.addEventListener("click", (event) => {
+  if (event.target === cartModal) {
+    cartModal.close();
+  }
+});
 const productModal = document.createElement("dialog");
 productModal.className = "product-modal";
 
@@ -332,4 +398,5 @@ function renderPagination(totalProducts) {
 }
 
 // 5. Start the store
+updateCartCount();
 loadStore();
