@@ -69,6 +69,40 @@ function closeProductModal() {
   productModal.close();
   modalContent.replaceChildren();
 }
+function openProductModal(product) {
+  modalContent.replaceChildren();
+
+  const image = document.createElement("img");
+  image.src = product.image;
+  image.alt = product.title;
+
+  const title = document.createElement("h2");
+  title.textContent = product.title;
+
+  const price = document.createElement("p");
+  price.textContent = `$${product.price}`;
+
+  const category = document.createElement("p");
+  category.textContent = product.category;
+
+  const description = document.createElement("p");
+  description.textContent = product.description;
+
+  const closeButton = document.createElement("button");
+  closeButton.textContent = "Close";
+  closeButton.addEventListener("click", closeProductModal);
+
+  modalContent.append(
+    image,
+    title,
+    price,
+    category,
+    description,
+    closeButton
+  );
+
+  productModal.showModal();
+}
 // 2. Display products
 
 function renderProducts() {
@@ -127,6 +161,10 @@ function renderProducts() {
     category.textContent = product.category;
 
     card.append(image, title, price, category);
+    card.addEventListener("click", () => {
+  openProductModal(product);
+});
+    
     productsGrid.appendChild(card);
   });
 renderPagination(filteredProducts.length);
