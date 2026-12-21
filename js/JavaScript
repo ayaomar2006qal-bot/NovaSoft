@@ -1,0 +1,148 @@
+// ======================================
+// NovaSoft - Landing Page JavaScript
+// ======================================
+
+// 1. Language Settings
+const languageToggle = document.getElementById("language-toggle");
+
+function setLanguage(language) {
+  document.documentElement.lang = language;
+  document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
+
+  document.querySelectorAll("[data-en][data-ar]").forEach((element) => {
+    element.textContent = element.dataset[language];
+  });
+
+  languageToggle.textContent = language === "en" ? "AR" : "EN";
+
+  localStorage.setItem("novasoft-language", language);
+
+  console.log("[language] changed to", language);
+}
+
+const savedLanguage = localStorage.getItem("novasoft-language") || "en";
+setLanguage(savedLanguage);
+
+languageToggle.addEventListener("click", () => {
+  const newLanguage =
+    document.documentElement.lang === "en" ? "ar" : "en";
+
+  setLanguage(newLanguage);
+});
+
+
+// 2. Light and Dark Theme
+const themeToggle = document.getElementById("theme-toggle");
+
+function setTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+
+  themeToggle.textContent = theme === "dark" ? "☀" : "☾";
+
+  themeToggle.setAttribute(
+    "aria-label",
+    theme === "dark" ? "Switch to light theme" : "Switch to dark theme"
+  );
+
+  localStorage.setItem("novasoft-theme", theme);
+
+  console.log("[theme] changed to", theme);
+}
+
+const savedTheme = localStorage.getItem("novasoft-theme");
+
+const systemTheme = window.matchMedia(
+  "(prefers-color-scheme: dark)"
+).matches ? "dark" : "light";
+
+setTheme(savedTheme || systemTheme);
+
+themeToggle.addEventListener("click", () => {
+  const currentTheme = document.documentElement.dataset.theme;
+
+  setTheme(currentTheme === "dark" ? "light" : "dark");
+});
+
+
+// 3. Headroom Header
+const header = document.getElementById("site-header");
+
+let lastScrollY = window.scrollY;
+
+window.addEventListener("scroll", () => {
+  const currentScrollY = window.scrollY;
+
+  if (currentScrollY <= 10) {
+    header.classList.remove("header-hidden");
+  } else if (currentScrollY > lastScrollY) {
+    header.classList.add("header-hidden");
+  } else if (currentScrollY < lastScrollY) {
+    header.classList.remove("header-hidden");
+  }
+
+  lastScrollY = currentScrollY;
+}, { passive: true });
+
+
+// 4. Scroll Animations
+const revealElements = document.querySelectorAll(".reveal");
+
+const prefersReducedMotion = window.matchMedia(
+  "(prefers-reduced-motion: reduce)"
+).matches;
+
+if (prefersReducedMotion) {
+  revealElements.forEach((element) => {
+    element.classList.add("visible");
+  });
+} else {
+  const observer = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.15
+  });
+
+  revealElements.forEach((element) => {
+    observer.observe(element);
+  });
+}
+
+
+// 5. Unavailable Projects
+const unavailableProjects = document.querySelectorAll(
+  ".project-card.unavailable"
+);
+
+unavailableProjects.forEach((project) => {
+  project.addEventListener("click", (event) => {
+    event.preventDefault();
+
+    project.classList.toggle("tooltip-visible");
+
+    console.log("[projects] unavailable project selected");
+  });
+
+  project.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      project.classList.remove("tooltip-visible");
+    }
+  });
+});
+
+
+// 6. Close unavailable tooltips when clicking elsewhere
+document.addEventListener("click", (event) => {
+  unavailableProjects.forEach((project) => {
+    if (!project.contains(event.target)) {
+      project.classList.remove("tooltip-visible");
+    }
+  });
+});
+
+console.log("[landing] JavaScript loaded successfully");
