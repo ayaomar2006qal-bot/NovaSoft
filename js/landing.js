@@ -51,10 +51,15 @@ languageToggle.addEventListener("click", () => {
 const themeToggle = document.getElementById("theme-toggle");
 
 themeToggle.addEventListener("click", () => {
-  document.body.classList.toggle("dark-theme");
+  const isDark =
+    document.documentElement.getAttribute("data-theme") !== "dark";
 
-  themeToggle.textContent =
-    document.body.classList.contains("dark-theme") ? "☀" : "☾";
+  document.documentElement.setAttribute(
+    "data-theme",
+    isDark ? "dark" : "light"
+  );
+
+  themeToggle.textContent = isDark ? "☀" : "☾";
 });
 
 console.log("[landing] JavaScript loaded");
