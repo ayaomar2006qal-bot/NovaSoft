@@ -25,6 +25,16 @@ cart = cart.filter(item => item.title);
 localStorage.setItem("novasoft-cart", JSON.stringify(cart));
 
 console.log("[store] JavaScript loaded");
+// Theme Toggle
+
+const themeToggle = document.getElementById("theme-toggle");
+
+themeToggle.addEventListener("click", () => {
+  document.body.classList.toggle("dark-theme");
+
+  themeToggle.textContent =
+    document.body.classList.contains("dark-theme") ? "☀" : "☾";
+});
 
 // Reveal animations
 
