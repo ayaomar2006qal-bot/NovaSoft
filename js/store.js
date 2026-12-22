@@ -41,6 +41,27 @@ themeToggle.addEventListener("click", () => {
   themeToggle.textContent = isDark ? "☀" : "☾";
 });
 
+// Language Toggle
+
+const languageToggle = document.getElementById("language-toggle");
+
+let currentLanguage = "en";
+
+languageToggle.addEventListener("click", () => {
+  currentLanguage = currentLanguage === "en" ? "ar" : "en";
+
+  document.documentElement.lang = currentLanguage;
+  document.documentElement.dir =
+    currentLanguage === "ar" ? "rtl" : "ltr";
+
+  document.querySelectorAll("[data-en][data-ar]").forEach(element => {
+    element.textContent = element.dataset[currentLanguage];
+  });
+
+  languageToggle.textContent =
+    currentLanguage === "en" ? "AR" : "EN";
+});
+
 // Reveal animations
 
 const revealElements = document.querySelectorAll(".reveal");
