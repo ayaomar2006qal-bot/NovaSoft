@@ -26,6 +26,23 @@ localStorage.setItem("novasoft-cart", JSON.stringify(cart));
 
 console.log("[store] JavaScript loaded");
 
+// Reveal animations
+
+const revealElements = document.querySelectorAll(".reveal");
+
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      revealObserver.unobserve(entry.target);
+    }
+  });
+});
+
+revealElements.forEach(element => {
+  revealObserver.observe(element);
+});
+
 // 1. Load products and categories from Fake Store API
 
 async function loadStore() {
