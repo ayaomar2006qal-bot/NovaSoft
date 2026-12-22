@@ -30,12 +30,15 @@ console.log("[store] JavaScript loaded");
 const themeToggle = document.getElementById("theme-toggle");
 
 themeToggle.addEventListener("click", () => {
-document.documentElement.setAttribute(
-  "data-theme",
-  document.body.classList.contains("dark-theme") ? "dark" : "light"
-);
-  themeToggle.textContent =
-    document.body.classList.contains("dark-theme") ? "☀" : "☾";
+  const isDark =
+    document.documentElement.getAttribute("data-theme") !== "dark";
+
+  document.documentElement.setAttribute(
+    "data-theme",
+    isDark ? "dark" : "light"
+  );
+
+  themeToggle.textContent = isDark ? "☀" : "☾";
 });
 
 // Reveal animations
