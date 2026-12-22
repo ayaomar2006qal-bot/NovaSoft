@@ -229,6 +229,7 @@ productModal.addEventListener("click", (event) => {
 
 function renderProducts() {
   productsGrid.innerHTML = "";
+  productsGrid.classList.toggle("list-view", currentView === "list");
 
   let filteredProducts = [...allProducts];
 
@@ -363,7 +364,27 @@ function renderControls() {
     renderProducts();
   });
 
-  storeControls.append(searchInput, categorySelect, sortSelect);
+ const gridButton = document.createElement("button");
+gridButton.textContent = "Grid";
+gridButton.addEventListener("click", () => {
+  currentView = "grid";
+  renderProducts();
+});
+
+const listButton = document.createElement("button");
+listButton.textContent = "List";
+listButton.addEventListener("click", () => {
+  currentView = "list";
+  renderProducts();
+});
+
+storeControls.append(
+  searchInput,
+  categorySelect,
+  sortSelect,
+  gridButton,
+  listButton
+);
 }
 
 // 4. Product pagination
