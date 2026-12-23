@@ -440,7 +440,8 @@ function renderPagination(totalProducts) {
   if (totalPages <= 1) return;
 
   const previousButton = document.createElement("button");
-  previousButton.textContent = "Previous";
+  previousButton.textContent =
+  currentLanguage === "en" ? "Previous" : "السابق";
   previousButton.disabled = currentPage === 1;
 
   previousButton.addEventListener("click", () => {
@@ -467,7 +468,8 @@ function renderPagination(totalProducts) {
   }
 
   const nextButton = document.createElement("button");
-  nextButton.textContent = "Next";
+ nextButton.textContent =
+  currentLanguage === "en" ? "Next" : "التالي";
   nextButton.disabled = currentPage === totalPages;
 
   nextButton.addEventListener("click", () => {
