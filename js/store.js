@@ -60,6 +60,11 @@ languageToggle.addEventListener("click", () => {
 
   languageToggle.textContent =
     currentLanguage === "en" ? "AR" : "EN";
+
+  if (allProducts.length > 0) {
+    renderControls();
+    renderProducts();
+  }
 });
 
 // Reveal animations
@@ -83,7 +88,8 @@ revealElements.forEach(element => {
 
 async function loadStore() {
   productsGrid.innerHTML = "";
-  productsGrid.textContent = "Loading products...";
+productsGrid.textContent =
+  currentLanguage === "en" ? "Loading products..." : "جاري تحميل المنتجات...";
 
   try {
     const [productsResponse, categoriesResponse] = await Promise.all([
@@ -107,7 +113,10 @@ renderControls();
   } catch (error) {
     console.error("[store] Loading error:", error);
 
-    productsGrid.textContent = "Could not load products. Please try again.";
+ productsGrid.textContent =
+  currentLanguage === "en"
+    ? "Could not load products. Please try again."
+    : "تعذّر تحميل المنتجات. يُرجى المحاولة مرة أخرى.";
   }
 }
 
@@ -142,12 +151,13 @@ function renderCart() {
   cartContent.replaceChildren();
 
   const title = document.createElement("h2");
-  title.textContent = "Your Shopping Cart";
+ title.textContent =
+  currentLanguage === "en" ? "Your Shopping Cart" : "سلة التسوق";Shopping Cart";
 
   cartContent.appendChild(title);
   const closeCartButton = document.createElement("button");
-closeCartButton.textContent = "Close";
-
+closeCartButton.textContent =
+  currentLanguage === "en" ? "Close" : "إغلاق";
 closeCartButton.addEventListener("click", () => {
   cartModal.close();
 });
@@ -156,8 +166,8 @@ cartContent.appendChild(closeCartButton);
 
   if (cart.length === 0) {
     const emptyMessage = document.createElement("p");
-    emptyMessage.textContent = "Your cart is empty.";
-
+   emptyMessage.textContent =
+  currentLanguage === "en" ? "Your cart is empty." : "سلة التسوق فارغة.";
     cartContent.appendChild(emptyMessage);
     return;
   }
@@ -176,7 +186,10 @@ cartContent.appendChild(closeCartButton);
 );
 
 const totalElement = document.createElement("h3");
-totalElement.textContent = `Total: $${total.toFixed(2)}`;
+totalElement.textContent =
+  currentLanguage === "en"
+    ? `Total: $${total.toFixed(2)}`
+    : `الإجمالي: $${total.toFixed(2)}`;
 
 cartContent.appendChild(totalElement);
 }
@@ -234,14 +247,16 @@ function openProductModal(product) {
   description.textContent = product.description;
 
  const addButton = document.createElement("button");
-addButton.textContent = "Add to Cart";
+addButton.textContent =
+  currentLanguage === "en" ? "Add to Cart" : "أضيفي إلى السلة";
 
 addButton.addEventListener("click", () => {
   addToCart(product);
   closeProductModal();
 });
 const closeButton = document.createElement("button");
-closeButton.textContent = "Close";
+closeButton.textContent =
+  currentLanguage === "en" ? "Close" : "إغلاق";
 closeButton.addEventListener("click", closeProductModal);
 
  modalContent.append(
@@ -296,7 +311,8 @@ function renderProducts() {
   );
 
  if (visibleProducts.length === 0) {
-  productsGrid.textContent = "No products found.";
+ productsGrid.textContent =
+  currentLanguage === "en" ? "No products found." : "لم يتم العثور على منتجات.";
   pagination.replaceChildren();
   return;
 }
