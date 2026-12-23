@@ -336,9 +336,13 @@ function renderControls() {
 
   const searchInput = document.createElement("input");
   searchInput.type = "search";
-  searchInput.placeholder = "Search products...";
-  searchInput.setAttribute("aria-label", "Search products");
+searchInput.placeholder =
+  currentLanguage === "en" ? "Search products..." : "ابحثي عن المنتجات...";
 
+searchInput.setAttribute(
+  "aria-label",
+  currentLanguage === "en" ? "Search products" : "البحث عن المنتجات"
+);
   let searchTimer;
 
   searchInput.addEventListener("input", () => {
