@@ -363,7 +363,8 @@ searchInput.setAttribute(
 
   const allOption = document.createElement("option");
   allOption.value = "all";
-  allOption.textContent = "All Categories";
+ allOption.textContent =
+  currentLanguage === "en" ? "All Categories" : "جميع التصنيفات";
   categorySelect.appendChild(allOption);
 
   allCategories.forEach(category => {
