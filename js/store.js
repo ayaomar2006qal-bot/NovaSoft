@@ -386,11 +386,11 @@ searchInput.setAttribute(
   const sortSelect = document.createElement("select");
   sortSelect.setAttribute("aria-label", "Sort products");
 
-  const sortOptions = [
-    ["default", "Default"],
-    ["low-high", "Price: Low to High"],
-    ["high-low", "Price: High to Low"]
-  ];
+const sortOptions = [
+  ["default", currentLanguage === "en" ? "Default" : "الافتراضي"],
+  ["low-high", currentLanguage === "en" ? "Price: Low to High" : "السعر: من الأقل إلى الأعلى"],
+  ["high-low", currentLanguage === "en" ? "Price: High to Low" : "السعر: من الأعلى إلى الأقل"]
+];
 
   sortOptions.forEach(([value, label]) => {
     const option = document.createElement("option");
@@ -406,14 +406,16 @@ searchInput.setAttribute(
   });
 
  const gridButton = document.createElement("button");
-gridButton.textContent = "Grid";
+gridButton.textContent =
+  currentLanguage === "en" ? "Grid" : "شبكة";
 gridButton.addEventListener("click", () => {
   currentView = "grid";
   renderProducts();
 });
 
 const listButton = document.createElement("button");
-listButton.textContent = "List";
+listButton.textContent =
+  currentLanguage === "en" ? "List" : "قائمة";
 listButton.addEventListener("click", () => {
   currentView = "list";
   renderProducts();
