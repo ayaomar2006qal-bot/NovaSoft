@@ -782,3 +782,32 @@ section {
   opacity: 1;
   transform: none;
 }
+/* Legal Page Tabs */
+.legal-tabs {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+}
+
+.legal-tab {
+  padding: 12px 22px;
+  border: 1px solid var(--border-color);
+  border-radius: 30px;
+  cursor: pointer;
+  background: var(--card-bg);
+  color: var(--text-color);
+}
+
+.legal-tab.active {
+  background: var(--primary-color);
+  color: white;
+}
+
+.legal-content {
+  display: none;
+}
+
+.legal-content.active {
+  display: block;
+}
