@@ -150,6 +150,12 @@ function updateLegalLanguage() {
   terms.querySelectorAll("p")[4].textContent = t.updatesText;
 
   document.querySelector(".footer-content > p").textContent = t.footer;
+  const footerLinks = document.querySelectorAll(".footer-links a");
+
+footerLinks[0].textContent = currentLegalLanguage === "en" ? "Home" : "الرئيسية";
+footerLinks[1].textContent = currentLegalLanguage === "en" ? "Store" : "المتجر";
+footerLinks[2].textContent = currentLegalLanguage === "en" ? "Privacy Policy" : "سياسة الخصوصية";
+footerLinks[3].textContent = currentLegalLanguage === "en" ? "Terms and Conditions" : "الشروط والأحكام";
   document.querySelector(".copyright").textContent =
     `© 2026 NovaSoft. ${t.rights}`;
 
