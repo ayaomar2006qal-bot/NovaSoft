@@ -75,3 +75,4 @@ Project Structure
 * js/store.js – Store functionality
 * js/legal.js – Legal page functionality
 * README.md – Project documentation
+  
