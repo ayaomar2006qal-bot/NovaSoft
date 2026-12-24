@@ -152,8 +152,7 @@ function renderCart() {
 
   const title = document.createElement("h2");
  title.textContent =
-  currentLanguage === "en" ? "Your Shopping Cart" : "سلة التسوق";Shopping Cart";
-
+  currentLanguage === "en" ? "Your Shopping Cart" : "سلة التسوق";
   cartContent.appendChild(title);
   const closeCartButton = document.createElement("button");
 closeCartButton.textContent =
