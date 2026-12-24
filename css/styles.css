@@ -778,3 +778,7 @@ section {
   object-fit: contain;
   flex-shrink: 0;
 }
+.reveal {
+  opacity: 1;
+  transform: none;
+}
