@@ -87,9 +87,12 @@ revealElements.forEach(element => {
 // 1. Load products and categories from Fake Store API
 
 async function loadStore() {
-  productsGrid.innerHTML = "";
-productsGrid.textContent =
-  currentLanguage === "en" ? "Loading products..." : "جاري تحميل المنتجات...";
+  productsGrid.replaceChildren();
+
+  productsGrid.textContent =
+    currentLanguage === "en"
+      ? "Loading products..."
+      : "جاري تحميل المنتجات...";
 
   try {
     const [productsResponse, categoriesResponse] = await Promise.all([
@@ -103,8 +106,9 @@ productsGrid.textContent =
 
     allProducts = await productsResponse.json();
     allCategories = await categoriesResponse.json();
-renderControls();
-    
+
+    renderControls();
+
     console.log("[store] Products loaded:", allProducts.length);
     console.log("[store] Categories loaded:", allCategories.length);
 
@@ -113,13 +117,28 @@ renderControls();
   } catch (error) {
     console.error("[store] Loading error:", error);
 
- productsGrid.textContent =
-  currentLanguage === "en"
-    ? "Could not load products. Please try again."
-    : "تعذّر تحميل المنتجات. يُرجى المحاولة مرة أخرى.";
+    productsGrid.replaceChildren();
+
+    const errorMessage = document.createElement("p");
+    errorMessage.textContent =
+      currentLanguage === "en"
+        ? "Could not load products. Please try again."
+        : "تعذّر تحميل المنتجات. يُرجى المحاولة مرة أخرى.";
+
+    const retryButton = document.createElement("button");
+    retryButton.type = "button";
+    retryButton.textContent =
+      currentLanguage === "en"
+        ? "Try Again"
+        : "إعادة المحاولة";
+
+    retryButton.addEventListener("click", () => {
+      loadStore();
+    });
+
+    productsGrid.append(errorMessage, retryButton);
   }
 }
-
 function updateCartCount() {
   document.getElementById("cart-count").textContent =
     cart.reduce((total, item) => total + item.quantity, 0);
