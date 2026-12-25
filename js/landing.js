@@ -54,20 +54,24 @@ languageToggle.addEventListener("click", () => {
   applyLanguage();
 });
 
-// 4. Theme toggle
+// 4. Theme Toggle
 
 const themeToggle = document.getElementById("theme-toggle");
 
+let currentTheme = localStorage.getItem("novasoft-theme") || "light";
+
+function applyTheme() {
+  document.documentElement.setAttribute("data-theme", currentTheme);
+
+  themeToggle.textContent = currentTheme === "dark" ? "☀" : "☾";
+}
+
+applyTheme();
+
 themeToggle.addEventListener("click", () => {
-  const isDark =
-    document.documentElement.getAttribute("data-theme") !== "dark";
+  currentTheme = currentTheme === "dark" ? "light" : "dark";
 
-  document.documentElement.setAttribute(
-    "data-theme",
-    isDark ? "dark" : "light"
-  );
+  localStorage.setItem("novasoft-theme", currentTheme);
 
-  themeToggle.textContent = isDark ? "☀" : "☾";
+  applyTheme();
 });
-
-console.log("[landing] JavaScript loaded");
