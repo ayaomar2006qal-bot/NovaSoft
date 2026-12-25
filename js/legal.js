@@ -169,3 +169,4 @@ languageToggle.addEventListener("click", () => {
 
   updateLegalLanguage();
 });
+updateLegalLanguage();
