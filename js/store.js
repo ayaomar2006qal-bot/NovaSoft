@@ -129,11 +129,9 @@ themeToggle.addEventListener("click", () => {
 
 const languageToggle = document.getElementById("language-toggle");
 
-let currentLanguage = "en";
+let currentLanguage = localStorage.getItem("novasoft-language") || "en";
 
-languageToggle.addEventListener("click", () => {
-  currentLanguage = currentLanguage === "en" ? "ar" : "en";
-
+function applyLanguage() {
   document.documentElement.lang = currentLanguage;
   document.documentElement.dir =
     currentLanguage === "ar" ? "rtl" : "ltr";
@@ -144,21 +142,30 @@ languageToggle.addEventListener("click", () => {
 
   languageToggle.textContent =
     currentLanguage === "en" ? "AR" : "EN";
-
-if (allProducts.length > 0) {
-  renderControls();
-  renderProducts();
-
-  if (cartModal.open) {
-    renderCart();
-  }
-
-  if (productModal.open && selectedProduct) {
-    openProductModal(selectedProduct);
-  }
 }
-});
 
+applyLanguage();
+
+languageToggle.addEventListener("click", () => {
+  currentLanguage = currentLanguage === "en" ? "ar" : "en";
+
+  localStorage.setItem("novasoft-language", currentLanguage);
+
+  applyLanguage();
+
+  if (allProducts.length > 0) {
+    renderControls();
+    renderProducts();
+
+    if (cartModal.open) {
+      renderCart();
+    }
+
+    if (productModal.open && selectedProduct) {
+      openProductModal(selectedProduct);
+    }
+  }
+});
 // Reveal animations
 
 const revealElements = document.querySelectorAll(".reveal");
