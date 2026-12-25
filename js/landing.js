@@ -31,11 +31,9 @@ revealElements.forEach(element => {
 
 const languageToggle = document.getElementById("language-toggle");
 
-let currentLanguage = "en";
+let currentLanguage = localStorage.getItem("novasoft-language") || "en";
 
-languageToggle.addEventListener("click", () => {
-  currentLanguage = currentLanguage === "en" ? "ar" : "en";
-
+function applyLanguage() {
   document.documentElement.lang = currentLanguage;
   document.documentElement.dir = currentLanguage === "ar" ? "rtl" : "ltr";
 
@@ -44,6 +42,16 @@ languageToggle.addEventListener("click", () => {
   });
 
   languageToggle.textContent = currentLanguage === "en" ? "AR" : "EN";
+}
+
+applyLanguage();
+
+languageToggle.addEventListener("click", () => {
+  currentLanguage = currentLanguage === "en" ? "ar" : "en";
+
+  localStorage.setItem("novasoft-language", currentLanguage);
+
+  applyLanguage();
 });
 
 // 4. Theme toggle
