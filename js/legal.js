@@ -44,7 +44,7 @@ console.log("[legal] JavaScript loaded");
 // 3. Language Toggle
 const languageToggle = document.getElementById("language-toggle");
 
-let currentLegalLanguage = "en";
+let currentLegalLanguage = localStorage.getItem("novasoft-language") || "en";
 
 const legalTranslations = {
   en: {
@@ -164,5 +164,8 @@ footerLinks[3].textContent = currentLegalLanguage === "en" ? "Terms and Conditio
 
 languageToggle.addEventListener("click", () => {
   currentLegalLanguage = currentLegalLanguage === "en" ? "ar" : "en";
+
+  localStorage.setItem("novasoft-language", currentLegalLanguage);
+
   updateLegalLanguage();
 });
