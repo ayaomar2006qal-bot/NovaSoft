@@ -76,3 +76,17 @@ Project Structure
 * js/legal.js – Legal page functionality
 * README.md – Project documentation
   
+## Screenshots
+
+### Home Page
+![Home Page](home.png)
+
+### E-Store Page
+![E-Store Page](store.png)
+### Privacy Policy
+![Privacy Policy](legal_ptivacy.png)
+### Terms and Conditions
+![Terms and Conditions](legal_terms.png)
+
+### API Network Requests
+![Network API Requests](network.png)
