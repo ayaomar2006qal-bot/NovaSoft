@@ -503,7 +503,7 @@ searchInput.setAttribute(
 );
   let searchTimer;
 
-  categorySelect.value = currentCategory;
+ searchInput.value = currentSearch;
   searchInput.addEventListener("input", () => {
     clearTimeout(searchTimer);
 
@@ -569,7 +569,7 @@ const sortOptions = [
     sortSelect.appendChild(option);
   });
 
-  categorySelect.value = currentCategory;
+ sortSelect.value = currentSort;
   sortSelect.addEventListener("change", () => {
     currentSort = sortSelect.value;
     currentPage = 1;
