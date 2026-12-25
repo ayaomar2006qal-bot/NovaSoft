@@ -10,6 +10,90 @@ const pagination = document.getElementById("pagination");
 
 let allProducts = [];
 let allCategories = [];
+// Arabic Product Translations
+const arabicProducts = {
+  1: {
+    title: "حقيبة ظهر من فِيلرافين",
+    description: "حقيبة مثالية للاستخدام اليومي والتنزه في الغابة، وتحتوي على جيب مبطن لحمل حاسوب محمول حتى 15 بوصة."
+  },
+  2: {
+    title: "قمصان رجالية كاجوال بقصة ضيقة",
+    description: "قمصان خفيفة وناعمة بأكمام طويلة وتصميم مريح، مع ياقة دائرية وأزرار أمامية."
+  },
+  3: {
+    title: "سترة رجالية قطنية",
+    description: "سترة خارجية مناسبة للربيع والخريف والشتاء، وللعمل والتنزه والتخييم والسفر والأنشطة الخارجية."
+  },
+  4: {
+    title: "ملابس رجالية كاجوال بقصة ضيقة",
+    description: "قد يختلف اللون قليلًا بين الشاشة والواقع، كما يُنصح بمراجعة تفاصيل المقاسات لاختلاف بنية الجسم من شخص لآخر."
+  },
+  5: {
+    title: "سوار جون هاردي بتصميم تنين ذهبي وفضي",
+    description: "سوار من مجموعة الأساطير، مستوحى من تنين الماء الأسطوري الذي يحمي لؤلؤة المحيط، ويرمز إلى الحب والوفرة والحماية."
+  },
+  6: {
+    title: "خاتم ذهب بتصميم ميكرو بافيه",
+    description: "منتج من مركز حفيظ في الولايات المتحدة، مع ضمان الرضا وإمكانية إرجاع الطلب أو استبداله خلال 30 يومًا."
+  },
+  7: {
+    title: "خاتم أميرة مطلي بالذهب الأبيض",
+    description: "خاتم أنيق بتصميم ألماس سوليتير، مناسب للخطوبة والزفاف والذكرى السنوية والهدايا في المناسبات الخاصة."
+  },
+  8: {
+    title: "أقراط نفق مزدوجة من الفولاذ المطلي بالذهب الوردي",
+    description: "أقراط بتصميم نفق مزدوج، مصنوعة من الفولاذ المقاوم للصدأ عيار 316L ومطلية بالذهب الوردي."
+  },
+  9: {
+    title: "قرص تخزين خارجي محمول WD بسعة 2 تيرابايت",
+    description: "قرص تخزين خارجي يدعم USB 3.0 وUSB 2.0، ويوفر نقلًا سريعًا للبيانات وسعة تخزين كبيرة، مع توافق يعتمد على الجهاز ونظام التشغيل."
+  },
+  10: {
+    title: "قرص SSD داخلي SanDisk PLUS بسعة 1 تيرابايت",
+    description: "قرص داخلي يساعد على تسريع تشغيل الجهاز وإيقافه وفتح التطبيقات، ويوفر أداءً موثوقًا وسرعات قراءة وكتابة تصل إلى 535 و450 ميجابايت في الثانية."
+  },
+  11: {
+    title: "قرص SSD من Silicon Power بسعة 256 جيجابايت",
+    description: "قرص بتقنية 3D NAND لنقل أسرع للبيانات وتحسين أداء الجهاز، مع تقنية SLC Cache وعمر استخدام أطول وتصميم نحيف مناسب للحواسيب المحمولة."
+  },
+  12: {
+    title: "قرص ألعاب خارجي WD بسعة 4 تيرابايت",
+    description: "قرص تخزين خارجي محمول متوافق مع PlayStation 4، يتيح توسيع مساحة الألعاب، ويتميز بسهولة الإعداد وتصميم أنيق وضمان محدود لمدة ثلاث سنوات."
+  },
+  13: {
+    title: "شاشة Acer مقاس 21.5 بوصة بدقة Full HD",
+    description: "شاشة عريضة بتقنية IPS ودقة 1920×1080، تتميز بتصميم نحيف دون إطار تقريبًا ومعدل تحديث 75 هرتز وزمن استجابة 4 مللي ثانية."
+  },
+  14: {
+    title: "شاشة ألعاب Samsung منحنية مقاس 49 بوصة",
+    description: "شاشة ألعاب فائقة العرض بتقنية QLED ودعم HDR، ومعدل تحديث 144 هرتز وزمن استجابة سريع يبلغ 1 مللي ثانية لتقليل ضبابية الحركة."
+  },
+  15: {
+    title: "سترة نسائية شتوية للتزلج بتصميم 3 في 1",
+    description: "سترة من البوليستر مع بطانة صوفية دافئة قابلة للفصل، وغطاء رأس وأساور قابلة للتعديل، وجيوب متعددة لحفظ الأغراض."
+  },
+  16: {
+    title: "سترة نسائية من الجلد الصناعي بغطاء رأس قابل للإزالة",
+    description: "سترة من الجلد الصناعي بتصميم أنيق ومريح، تحتوي على جيوب أمامية وتفاصيل أزرار عند الخصر، ويُنصح بغسلها يدويًا دون استخدام المبيض."
+  },
+  17: {
+    title: "معطف مطر نسائي مخطط ومقاوم للرياح",
+    description: "معطف خفيف مناسب للسفر والاستخدام اليومي، بأكمام طويلة وغطاء رأس وخصر قابل للتعديل، مع إغلاق بالأزرار والسحاب وجيوب جانبية."
+  },
+  18: {
+    title: "قميص نسائي سادة بأكمام قصيرة وياقة قارب",
+    description: "قميص خفيف مصنوع من 95% رايون و5% سباندكس، يتميز بمرونة مريحة وتفاصيل مضلعة عند الأكمام والياقة."
+  },
+  19: {
+    title: "قميص Opna نسائي قصير الأكمام",
+    description: "قميص من البوليستر بنسبة 100%، خفيف وواسع وجيد التهوية، بخامة تساعد على سحب الرطوبة وياقة على شكل V وقصة مريحة."
+  },
+  20: {
+    title: "قميص نسائي كاجوال قطني من DANVOUY",
+    description: "قميص يومي من القطن والسباندكس، بأكمام قصيرة وطبعة وياقة V، وخامة ناعمة ومرنة مناسبة لمختلف الفصول والمناسبات."
+  }
+};
+// Arabic Product Translations
 
 let currentPage = 1;
 const productsPerPage = 8;
@@ -61,10 +145,18 @@ languageToggle.addEventListener("click", () => {
   languageToggle.textContent =
     currentLanguage === "en" ? "AR" : "EN";
 
-  if (allProducts.length > 0) {
-    renderControls();
-    renderProducts();
+if (allProducts.length > 0) {
+  renderControls();
+  renderProducts();
+
+  if (cartModal.open) {
+    renderCart();
   }
+
+  if (productModal.open && selectedProduct) {
+    openProductModal(selectedProduct);
+  }
+}
 });
 
 // Reveal animations
@@ -192,9 +284,13 @@ cartContent.appendChild(closeCartButton);
 
   cart.forEach(item => {
     const product = document.createElement("p");
-    product.textContent =
-      `${item.title} - $${item.price} × ${item.quantity}`;
+   const productTitle =
+  currentLanguage === "ar" && arabicProducts[item.id]
+    ? arabicProducts[item.id].title
+    : item.title;
 
+product.textContent =
+  `${productTitle} - $${item.price} × ${item.quantity}`;
     cartContent.appendChild(product);
   });
 
@@ -245,25 +341,40 @@ function closeProductModal() {
   productModal.close();
   modalContent.replaceChildren();
 }
+let selectedProduct = null;
+
 function openProductModal(product) {
   modalContent.replaceChildren();
+  selectedProduct = product;
 
   const image = document.createElement("img");
   image.src = product.image;
   image.alt = product.title;
 
   const title = document.createElement("h2");
-  title.textContent = product.title;
-
+title.textContent =
+  currentLanguage === "ar" && arabicProducts[product.id]
+    ? arabicProducts[product.id].title
+    : product.title;
   const price = document.createElement("p");
   price.textContent = `$${product.price}`;
 
   const category = document.createElement("p");
-  category.textContent = product.category;
+category.textContent =
+  currentLanguage === "ar"
+    ? ({
+        "men's clothing": "ملابس رجالية",
+        "women's clothing": "ملابس نسائية",
+        "jewelery": "مجوهرات",
+        "electronics": "إلكترونيات"
+      }[product.category] || product.category)
+    : product.category;
 
   const description = document.createElement("p");
-  description.textContent = product.description;
-
+ description.textContent =
+  currentLanguage === "ar" && arabicProducts[product.id]
+    ? arabicProducts[product.id].description
+    : product.description;
  const addButton = document.createElement("button");
 addButton.textContent =
   currentLanguage === "en" ? "Add to Cart" : "أضيفي إلى السلة";
@@ -301,18 +412,21 @@ function renderProducts() {
   productsGrid.classList.toggle("list-view", currentView === "list");
 
   let filteredProducts = [...allProducts];
-
   if (currentCategory !== "all") {
-    filteredProducts = filteredProducts.filter(
-      product => product.category === currentCategory
-    );
-  }
+  filteredProducts = filteredProducts.filter(
+    product => product.category === currentCategory
+  );
+}
 
-  if (currentSearch) {
-    filteredProducts = filteredProducts.filter(
-      product => product.title.toLowerCase().includes(currentSearch)
-    );
-  }
+ if (currentSearch) {
+  filteredProducts = filteredProducts.filter(product =>
+    product.title.toLowerCase().includes(currentSearch) ||
+    (
+      currentLanguage === "ar" &&
+      arabicProducts[product.id]?.title.toLowerCase().includes(currentSearch)
+    )
+  );
+}
 
   if (currentSort === "low-high") {
     filteredProducts.sort((a, b) => a.price - b.price);
@@ -345,14 +459,24 @@ function renderProducts() {
     image.alt = product.title;
 
     const title = document.createElement("h3");
-    title.textContent = product.title;
+  title.textContent =
+  currentLanguage === "ar" && arabicProducts[product.id]
+    ? arabicProducts[product.id].title
+    : product.title;  
 
     const price = document.createElement("p");
     price.textContent = `$${product.price}`;
 
     const category = document.createElement("p");
-    category.textContent = product.category;
-
+  category.textContent =
+  currentLanguage === "ar"
+    ? ({
+        "men's clothing": "ملابس رجالية",
+        "women's clothing": "ملابس نسائية",
+        "jewelery": "مجوهرات",
+        "electronics": "إلكترونيات"
+      }[product.category] || product.category)
+    : product.category;
     card.append(image, title, price, category);
     card.addEventListener("click", () => {
   openProductModal(product);
@@ -379,6 +503,7 @@ searchInput.setAttribute(
 );
   let searchTimer;
 
+  categorySelect.value = currentCategory;
   searchInput.addEventListener("input", () => {
     clearTimeout(searchTimer);
 
@@ -401,13 +526,24 @@ searchInput.setAttribute(
   currentLanguage === "en" ? "All Categories" : "جميع التصنيفات";
   categorySelect.appendChild(allOption);
 
-  allCategories.forEach(category => {
-    const option = document.createElement("option");
-    option.value = category;
-    option.textContent = category;
-    categorySelect.appendChild(option);
-  });
+allCategories.forEach(category => {
+  const option = document.createElement("option");
+  option.value = category;
 
+  option.textContent =
+    currentLanguage === "ar"
+      ? ({
+          "men's clothing": "ملابس رجالية",
+          "women's clothing": "ملابس نسائية",
+          "jewelery": "مجوهرات",
+          "electronics": "إلكترونيات"
+        }[category] || category)
+      : category;
+
+  categorySelect.appendChild(option);
+});
+
+  categorySelect.value = currentCategory;
   categorySelect.addEventListener("change", () => {
     currentCategory = categorySelect.value;
     currentPage = 1;
@@ -433,6 +569,7 @@ const sortOptions = [
     sortSelect.appendChild(option);
   });
 
+  categorySelect.value = currentCategory;
   sortSelect.addEventListener("change", () => {
     currentSort = sortSelect.value;
     currentPage = 1;
