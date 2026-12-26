@@ -729,6 +729,23 @@ function renderPagination(totalProducts) {
   pagination.replaceChildren();
 
   const totalPages = Math.ceil(totalProducts / productsPerPage);
+  const rangeInfo = document.createElement("p");
+
+const firstProduct = totalProducts === 0
+  ? 0
+  : (currentPage - 1) * productsPerPage + 1;
+
+const lastProduct = Math.min(
+  currentPage * productsPerPage,
+  totalProducts
+);
+
+rangeInfo.textContent =
+  currentLanguage === "en"
+    ? `Showing ${firstProduct}–${lastProduct} of ${totalProducts}`
+    : `عرض ${firstProduct}–${lastProduct} من أصل ${totalProducts}`;
+
+pagination.appendChild(rangeInfo);
 
   if (totalPages <= 1) return;
 
