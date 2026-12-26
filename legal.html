@@ -36,17 +36,36 @@
   </section>
 
   <section class="store-section legal-section">
-    <div class="legal-tabs">
-      <button class="legal-tab active" data-tab="privacy">
+   <div class="legal-tabs" role="tablist" aria-label="Legal information">
+ <button
+  class="legal-tab active"
+  id="privacy-tab"
+  data-tab="privacy"
+  role="tab"
+  aria-selected="true"
+  aria-controls="privacy"
+  tabindex="0">
         Privacy Policy
       </button>
 
-      <button class="legal-tab" data-tab="terms">
+     <button
+  class="legal-tab"
+  id="terms-tab"
+  data-tab="terms"
+  role="tab"
+  aria-selected="false"
+  aria-controls="terms"
+  tabindex="-1">
         Terms and Conditions
       </button>
     </div>
 
-    <article class="legal-content active" id="privacy">
+  <article
+  class="legal-content active"
+  id="privacy"
+  role="tabpanel"
+  aria-labelledby="privacy-tab"
+  tabindex="0">
       <h2>Privacy Policy</h2>
       <p>
         At NovaSoft, we respect your privacy and are committed to
@@ -72,7 +91,12 @@
       </p>
     </article>
 
-    <article class="legal-content" id="terms">
+   <article
+  class="legal-content"
+  id="terms"
+  role="tabpanel"
+  aria-labelledby="terms-tab"
+  tabindex="0">
       <h2>Terms and Conditions</h2>
       <p>
         By using the NovaSoft website, you agree to follow these
