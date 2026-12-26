@@ -101,8 +101,7 @@ const productsPerPage = 8;
 let currentCategory = "all";
 let currentSearch = "";
 let currentSort = "default";
-let currentView = "grid";
-
+let currentView = localStorage.getItem("novasoft-view") || "grid";
 let cart = JSON.parse(localStorage.getItem("novasoft-cart")) || [];
 
 cart = cart.filter(item => item.title);
@@ -685,20 +684,34 @@ const sortOptions = [
     renderProducts();
   });
 
- const gridButton = document.createElement("button");
+const gridButton = document.createElement("button");
 gridButton.textContent =
   currentLanguage === "en" ? "Grid" : "شبكة";
+gridButton.setAttribute(
+  "aria-pressed",
+  currentView === "grid" ? "true" : "false"
+);
+
 gridButton.addEventListener("click", () => {
   currentView = "grid";
+  localStorage.setItem("novasoft-view", currentView);
   renderProducts();
+  renderControls();
 });
 
 const listButton = document.createElement("button");
 listButton.textContent =
   currentLanguage === "en" ? "List" : "قائمة";
+listButton.setAttribute(
+  "aria-pressed",
+  currentView === "list" ? "true" : "false"
+);
+
 listButton.addEventListener("click", () => {
   currentView = "list";
+  localStorage.setItem("novasoft-view", currentView);
   renderProducts();
+  renderControls();
 });
 
 storeControls.append(
