@@ -274,100 +274,112 @@ function renderCart() {
   cartContent.replaceChildren();
 
   const title = document.createElement("h2");
- title.textContent =
-  currentLanguage === "en" ? "Your Shopping Cart" : "سلة التسوق";
+  title.textContent =
+    currentLanguage === "en" ? "Your Shopping Cart" : "سلة التسوق";
   cartContent.appendChild(title);
-  const closeCartButton = document.createElement("button");
-closeCartButton.textContent =
-  currentLanguage === "en" ? "Close" : "إغلاق";
-closeCartButton.addEventListener("click", () => {
-  cartModal.close();
-});
 
-cartContent.appendChild(closeCartButton);
+  const closeCartButton = document.createElement("button");
+  closeCartButton.textContent =
+    currentLanguage === "en" ? "Close" : "إغلاق";
+
+  closeCartButton.addEventListener("click", () => {
+    cartModal.close();
+  });
+
+  cartContent.appendChild(closeCartButton);
 
   if (cart.length === 0) {
     const emptyMessage = document.createElement("p");
-   emptyMessage.textContent =
-  currentLanguage === "en" ? "Your cart is empty." : "سلة التسوق فارغة.";
+    emptyMessage.textContent =
+      currentLanguage === "en"
+        ? "Your cart is empty."
+        : "سلة التسوق فارغة.";
+
     cartContent.appendChild(emptyMessage);
     return;
   }
 
   cart.forEach(item => {
-    const product = document.createElement("p");
-   const productTitle =
-  currentLanguage === "ar" && arabicProducts[item.id]
-    ? arabicProducts[item.id].title
-    : item.title;
+    const product = document.createElement("div");
 
-product.textContent =
-  `${productTitle} - $${item.price} × ${item.quantity}`;
+    const productTitle =
+      currentLanguage === "ar" && arabicProducts[item.id]
+        ? arabicProducts[item.id].title
+        : item.title;
+
+    const name = document.createElement("p");
+    name.textContent = productTitle;
+
+    const price = document.createElement("p");
+    price.textContent = `$${item.price}`;
+
+    const quantity = document.createElement("span");
+    quantity.textContent = item.quantity;
+
+    const increaseButton = document.createElement("button");
+    increaseButton.textContent = "+";
+
+    increaseButton.addEventListener("click", () => {
+      item.quantity++;
+      localStorage.setItem("novasoft-cart", JSON.stringify(cart));
+      updateCartCount();
+      console.log("[cart] quantity increased");
+      renderCart();
+    });
+
+    const decreaseButton = document.createElement("button");
+    decreaseButton.textContent = "−";
+
+    decreaseButton.addEventListener("click", () => {
+      if (item.quantity > 1) {
+        item.quantity--;
+      } else {
+        cart = cart.filter(cartItem => cartItem.id !== item.id);
+      }
+
+      localStorage.setItem("novasoft-cart", JSON.stringify(cart));
+      updateCartCount();
+      console.log("[cart] quantity decreased");
+      renderCart();
+    });
+
+    const removeButton = document.createElement("button");
+    removeButton.textContent =
+      currentLanguage === "en" ? "Remove" : "حذف";
+
+    removeButton.addEventListener("click", () => {
+      cart = cart.filter(cartItem => cartItem.id !== item.id);
+
+      localStorage.setItem("novasoft-cart", JSON.stringify(cart));
+      updateCartCount();
+      console.log("[cart] product removed");
+      renderCart();
+    });
+
+    product.append(
+      name,
+      price,
+      decreaseButton,
+      quantity,
+      increaseButton,
+      removeButton
+    );
+
     cartContent.appendChild(product);
   });
 
   const total = cart.reduce(
-  (sum, item) => sum + item.price * item.quantity,
-  0
-);
+    (sum, item) => sum + item.price * item.quantity,
+    0
+  );
 
-const totalElement = document.createElement("h3");
-totalElement.textContent =
-  currentLanguage === "en"
-    ? `Total: $${total.toFixed(2)}`
-    : `الإجمالي: $${total.toFixed(2)}`;
+  const totalElement = document.createElement("h3");
+  totalElement.textContent =
+    currentLanguage === "en"
+      ? `Total: $${total.toFixed(2)}`
+      : `الإجمالي: $${total.toFixed(2)}`;
 
-cartContent.appendChild(totalElement);
-}
-// Produc
-function renderCart() {
-  cartContent.replaceChildren();
-
-  const title = document.createElement("h2");
- title.textContent =
-  currentLanguage === "en" ? "Your Shopping Cart" : "سلة التسوق";
-  cartContent.appendChild(title);
-  const closeCartButton = document.createElement("button");
-closeCartButton.textContent =
-  currentLanguage === "en" ? "Close" : "إغلاق";
-closeCartButton.addEventListener("click", () => {
-  cartModal.close();
-});
-
-cartContent.appendChild(closeCartButton);
-
-  if (cart.length === 0) {
-    const emptyMessage = document.createElement("p");
-   emptyMessage.textContent =
-  currentLanguage === "en" ? "Your cart is empty." : "سلة التسوق فارغة.";
-    cartContent.appendChild(emptyMessage);
-    return;
-  }
-
-  cart.forEach(item => {
-    const product = document.createElement("p");
-   const productTitle =
-  currentLanguage === "ar" && arabicProducts[item.id]
-    ? arabicProducts[item.id].title
-    : item.title;
-
-product.textContent =
-  `${productTitle} - $${item.price} × ${item.quantity}`;
-    cartContent.appendChild(product);
-  });
-
-  const total = cart.reduce(
-  (sum, item) => sum + item.price * item.quantity,
-  0
-);
-
-const totalElement = document.createElement("h3");
-totalElement.textContent =
-  currentLanguage === "en"
-    ? `Total: $${total.toFixed(2)}`
-    : `الإجمالي: $${total.toFixed(2)}`;
-
-cartContent.appendChild(totalElement);
+  cartContent.appendChild(totalElement);
 }
 // Product Details Modal
 // Cart Modal
