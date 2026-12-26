@@ -536,6 +536,7 @@ if (visibleProducts.length === 0) {
     currentSearch = "";
     currentCategory = "all";
     currentSort = "default";
+    currentPage = 1;
 
     const searchInput = document.getElementById("search-input");
     if (searchInput) searchInput.value = "";
@@ -598,6 +599,7 @@ function renderControls() {
   storeControls.replaceChildren();
 
   const searchInput = document.createElement("input");
+  searchInput.id = "search-input";
   searchInput.type = "search";
 searchInput.placeholder =
   currentLanguage === "en" ? "Search products..." : "ابحثي عن المنتجات...";
@@ -623,6 +625,7 @@ searchInput.setAttribute(
   });
 
   const categorySelect = document.createElement("select");
+  categorySelect.id = "category-filter";
   categorySelect.setAttribute("aria-label", "Filter by category");
 
   const allOption = document.createElement("option");
@@ -659,6 +662,7 @@ allCategories.forEach(category => {
   });
 
   const sortSelect = document.createElement("select");
+  sortSelect.id = "sort-filter";
   sortSelect.setAttribute("aria-label", "Sort products");
 
 const sortOptions = [
