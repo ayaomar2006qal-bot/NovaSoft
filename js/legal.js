@@ -6,22 +6,53 @@
 const legalTabs = document.querySelectorAll(".legal-tab");
 const legalContents = document.querySelectorAll(".legal-content");
 
-function activateLegalTab(selectedTab) {
+function activateLegalTab(selectedTab, moveFocus = false) {
   legalTabs.forEach(item => {
-    item.classList.toggle("active", item.dataset.tab === selectedTab);
+    const isActive = item.dataset.tab === selectedTab;
+
+    item.classList.toggle("active", isActive);
+    item.setAttribute("aria-selected", String(isActive));
+    item.setAttribute("tabindex", isActive ? "0" : "-1");
   });
 
   legalContents.forEach(content => {
     content.classList.toggle("active", content.id === selectedTab);
   });
+
+  if (moveFocus) {
+    document
+      .querySelector(`[data-tab="${selectedTab}"]`)
+      .focus();
+  }
 }
 
-legalTabs.forEach(tab => {
+legalTabs.forEach((tab, index) => {
   tab.addEventListener("click", () => {
-    const selectedTab = tab.dataset.tab;
+    activateLegalTab(tab.dataset.tab);
+    window.location.hash = tab.dataset.tab;
+  });
 
-    activateLegalTab(selectedTab);
-    window.location.hash = selectedTab;
+  tab.addEventListener("keydown", event => {
+    let nextIndex = index;
+
+    if (event.key === "ArrowRight") {
+      nextIndex = (index + 1) % legalTabs.length;
+    } else if (event.key === "ArrowLeft") {
+      nextIndex = (index - 1 + legalTabs.length) % legalTabs.length;
+    } else if (event.key === "Home") {
+      nextIndex = 0;
+    } else if (event.key === "End") {
+      nextIndex = legalTabs.length - 1;
+    } else {
+      return;
+    }
+
+    event.preventDefault();
+
+    const nextTab = legalTabs[nextIndex];
+
+    activateLegalTab(nextTab.dataset.tab, true);
+    window.location.hash = nextTab.dataset.tab;
   });
 });
 
