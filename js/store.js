@@ -517,9 +517,39 @@ function renderProducts() {
     start + productsPerPage
   );
 
- if (visibleProducts.length === 0) {
- productsGrid.textContent =
-  currentLanguage === "en" ? "No products found." : "لم يتم العثور على منتجات.";
+if (visibleProducts.length === 0) {
+  productsGrid.replaceChildren();
+
+  const emptyMessage = document.createElement("p");
+  emptyMessage.textContent =
+    currentLanguage === "en"
+      ? "No products found."
+      : "لم يتم العثور على منتجات.";
+
+  const clearButton = document.createElement("button");
+  clearButton.textContent =
+    currentLanguage === "en"
+      ? "Clear Filters"
+      : "مسح الفلاتر";
+
+  clearButton.addEventListener("click", () => {
+    currentSearch = "";
+    currentCategory = "all";
+    currentSort = "default";
+
+    const searchInput = document.getElementById("search-input");
+    if (searchInput) searchInput.value = "";
+
+    const categorySelect = document.getElementById("category-filter");
+    if (categorySelect) categorySelect.value = "all";
+
+    const sortSelect = document.getElementById("sort-filter");
+    if (sortSelect) sortSelect.value = "default";
+
+    renderProducts();
+  });
+
+  productsGrid.append(emptyMessage, clearButton);
   pagination.replaceChildren();
   return;
 }
