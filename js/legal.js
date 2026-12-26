@@ -34,7 +34,11 @@ activateLegalTab(
 
 const themeToggle = document.getElementById("theme-toggle");
 
-let currentTheme = localStorage.getItem("novasoft-theme") || "light";
+let currentTheme =
+  localStorage.getItem("novasoft-theme") ||
+  (window.matchMedia("(prefers-color-scheme: dark)").matches
+    ? "dark"
+    : "light");
 
 function applyTheme() {
   document.documentElement.setAttribute("data-theme", currentTheme);
