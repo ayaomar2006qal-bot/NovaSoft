@@ -811,3 +811,41 @@ section {
 .legal-content.active {
   display: block;
 }
+
+/* Shopping Cart Buttons */
+
+.cart-modal {
+  color: var(--text-primary);
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 18px;
+  padding: 25px;
+  max-width: 500px;
+  width: 90%;
+}
+
+.cart-modal::backdrop {
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.cart-modal-content button {
+  display: inline-block;
+  min-width: 38px;
+  min-height: 38px;
+  margin: 5px;
+  padding: 8px 12px;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  background: var(--accent);
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.cart-modal-content button:hover {
+  opacity: 0.8;
+}
+
+.cart-modal-content p {
+  color: var(--text-primary);
+}
