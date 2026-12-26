@@ -59,11 +59,11 @@ API URL: https://fakestoreapi.com
 
 Live Website
 
-Visit NovaSoft Website
+[Visit NovaSoft Website](https://ayaomar2006qal-bot.github.io/NovaSoft/)
 
 GitHub Repository
 
-View Source Code
+[View Source Code](https://github.com/ayaomar2006qal-bot/NovaSoft)
 
 Project Structure
 
