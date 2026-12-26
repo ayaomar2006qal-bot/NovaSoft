@@ -6,24 +6,30 @@
 const legalTabs = document.querySelectorAll(".legal-tab");
 const legalContents = document.querySelectorAll(".legal-content");
 
+function activateLegalTab(selectedTab) {
+  legalTabs.forEach(item => {
+    item.classList.toggle("active", item.dataset.tab === selectedTab);
+  });
+
+  legalContents.forEach(content => {
+    content.classList.toggle("active", content.id === selectedTab);
+  });
+}
+
 legalTabs.forEach(tab => {
   tab.addEventListener("click", () => {
     const selectedTab = tab.dataset.tab;
 
-    legalTabs.forEach(item => {
-      item.classList.remove("active");
-    });
-
-    legalContents.forEach(content => {
-      content.classList.remove("active");
-    });
-
-    tab.classList.add("active");
-
-    document.getElementById(selectedTab).classList.add("active");
+    activateLegalTab(selectedTab);
+    window.location.hash = selectedTab;
   });
 });
 
+const initialTab = window.location.hash.replace("#", "");
+
+activateLegalTab(
+  initialTab === "terms" ? "terms" : "privacy"
+);
 // 2. Theme Toggle
 
 const themeToggle = document.getElementById("theme-toggle");
