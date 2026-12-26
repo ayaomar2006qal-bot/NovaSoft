@@ -193,11 +193,12 @@ revealElements.forEach(element => {
 async function loadStore() {
   productsGrid.replaceChildren();
 
-  productsGrid.textContent =
-    currentLanguage === "en"
-      ? "Loading products..."
-      : "جاري تحميل المنتجات...";
-
+ for (let i = 0; i < 8; i++) {
+  const skeleton = document.createElement("div");
+  skeleton.className = "product-skeleton";
+  skeleton.setAttribute("aria-hidden", "true");
+  productsGrid.appendChild(skeleton);
+}
   try {
     const [productsResponse, categoriesResponse] = await Promise.all([
       fetch(`${API_URL}/products`),
